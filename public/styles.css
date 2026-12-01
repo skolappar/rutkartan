@@ -11,7 +11,7 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html, body { margin: 0; height: 100%; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
 body {
   background: var(--papper);
   color: var(--text);
@@ -74,6 +74,7 @@ button.play:active { transform: translateY(2px); }
   height: calc(100% - 56px);
   display: flex; flex-direction: column;
   padding: 8px 14px 10px; gap: 8px;
+  overflow: hidden;
 }
 #scen { flex: 1 1 auto; min-height: 0; display: flex; justify-content: center; }
 #scen svg { width: 100%; height: 100%; display: block; }
@@ -98,7 +99,7 @@ button.play:active { transform: translateY(2px); }
 #svarText {
   margin: 0; font-size: 20px; line-height: 1.35; min-height: 2.7em;
 }
-#nastarad { display: flex; justify-content: flex-end; min-height: 0; }
+#nastarad { display: flex; justify-content: flex-end; min-height: 60px; }
 #nasta {
   min-height: 60px; padding: 0 30px; font-size: 22px; font-weight: 700;
   background: var(--accent); color: #fff; border: 0; border-radius: 14px; cursor: pointer;
