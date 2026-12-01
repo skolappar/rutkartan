@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Rutkartan – kartor med nyckel, gradnät och höjdkurvor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Rutkartan i geografi åk 4–6: läs kartor på riktigt – kartans nyckel och symboler, gradnät och skala, tematiska färgkartor och höjdkurvor. Frågan skrivs och läses upp, peken pekar direkt på kartan.">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="startskarm">
+  <div class="startinre">
+    <h1>Rutkartan</h1>
+    <p class="starttext">Läs kartor! Fyra nivåer: kartans nyckel och symboler, gradnät och skala, en tematisk färgkarta och höjdkurvor. Rätt svar på första försöket ger en stjärna – fel kostar inget, du försöker igen.</p>
+    <button id="spela" class="play" type="button">Spela</button>
+    <p class="starttext liten">Åk 4–6, geografi. En runda tar ungefär fem minuter.</p>
+    <details class="larare">
+      <summary>För dig som är vuxen</summary>
+      <p><strong>Lgr22, geografi åk 4–6:</strong> ”Digitala och analoga kartor och deras uppbyggnad med gradnät, färger, symboler och skala. Topografiska och tematiska kartor.” (GE.4-6.3.1)</p>
+      <p>Appen tränar kartans uppbyggnad i fyra nivåer: nyckelns symboler, gradnätets rutor (A–F, 1–4) och skalan 1 ruta = 200 meter, en tematisk färgkarta där färgskalan visar egna mätvärden från skolövningen, samt höjdkurvor var 10 meter. Frågan står skriven och läses upp, så appen fungerar med ljudet avstängt. Ett fel kostar ingen stjärna; efter ett fel får du en uppmaning, efter två pulserar rätt svar med förklaring.</p>
+      <p>Allt ritas i kartbilden: staden, färgkartan och höjdkartan. Kartan och staden är påhittade och finns bara i appen; siffrorna i färgkartan är en skolövnings egna mätvärden. Kartnyckelns symboler följer vanliga karttecken, inspirerade av Lantmäteriets kartnyckel. Kunskapskrav: Skolverket, Lgr22. Inga konton, ingen reklam, inga länkar ut, inga uppgifter om barn.</p>
+    </details>
+  </div>
+</div>
+
+<header id="hud" hidden>
+  <span id="nivaKnapp" class="chip">Nivå 1</span>
+  <span class="stjarna" aria-hidden="true">★</span><span id="stjarnText" aria-label="stjärnor i denna nivå">0</span>
+  <button id="ljud" type="button" aria-label="Stäng av ljudet" aria-pressed="true">🔊</button>
+</header>
+
+<main id="spel" hidden>
+  <div id="scen"></div>
+  <p id="fragText"></p>
+  <div id="kort"></div>
+  <p id="svarText" aria-live="polite"></p>
+  <div id="nastarad"><button id="nasta" type="button" hidden>Nästa</button></div>
+</main>
+
+<div id="ruta" hidden>
+  <div class="ruteinre">
+    <p id="rutaText"></p>
+    <p id="rutaSiffra"></p>
+    <button id="rutaKnapp" type="button">Nivå 2</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+/* Rutkartan – papper, en accentfärg, allt ritas i kod. */
+:root {
+  --papper: #FBF7EF;
+  --text: #2B2A26;
+  --svag: #7A6F57;
+  --accent: #2A7B8C;
+  --guld: #F2B441;
+  --fel: #E4572E;
+  --ratt: #2E9E5B;
+  --kant: #E3D9C2;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--papper);
+  color: var(--text);
+  font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; touch-action: manipulation; }
+
+/* start */
+#startskarm {
+  position: fixed; inset: 0; z-index: 20;
+  background: var(--papper);
+  display: flex; align-items: center; justify-content: center;
+  padding: 96px 22px 22px; overflow: auto;
+}
+@media (max-height: 780px), (max-width: 620px) {
+  #startskarm { align-items: flex-start; padding-top: 92px; }
+  #startskarm h1 { font-size: 40px; }
+}
+.startinre { max-width: 760px; }
+#startskarm h1 { font-size: 52px; margin: 0 0 10px; letter-spacing: -0.5px; }
+.starttext { font-size: 21px; line-height: 1.45; margin: 0 0 18px; }
+.starttext.liten { font-size: 18px; color: var(--svag); }
+button.play {
+  min-height: 64px; min-width: 200px; padding: 0 34px;
+  font-size: 26px; font-weight: 700;
+  background: var(--accent); color: #fff;
+  border: 0; border-radius: 16px; cursor: pointer;
+}
+button.play:active { transform: translateY(2px); }
+.larare {
+  margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--kant);
+  font-size: 16px; line-height: 1.45; color: var(--svag);
+}
+.larare summary { font-size: 16px; font-weight: 700; color: var(--text); cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+.larare[open] summary { margin-bottom: 6px; }
+.larare p { margin: 0 0 8px; }
+
+/* spel */
+#hud {
+  display: flex; align-items: center; gap: 10px;
+  height: 56px; padding: 0 14px 0 96px;
+  border-bottom: 1px solid var(--kant);
+}
+#hud .chip {
+  font-size: 20px; font-weight: 700;
+  background: #EFE7D6; border-radius: 999px; padding: 8px 16px;
+}
+.stjarna { color: var(--guld); font-size: 26px; }
+#stjarnText { font-size: 22px; font-weight: 700; }
+#ljud {
+  margin-left: auto; width: 52px; height: 52px; font-size: 24px;
+  background: #fff; border: 1px solid var(--kant); border-radius: 12px; cursor: pointer;
+}
+
+#spel {
+  height: calc(100% - 56px);
+  display: flex; flex-direction: column;
+  padding: 8px 14px 10px; gap: 8px;
+}
+#scen { flex: 1 1 auto; min-height: 0; display: flex; justify-content: center; }
+#scen svg { width: 100%; height: 100%; display: block; }
+#scen svg text, #scen svg circle[fill="#E4572E"] { pointer-events: none; }
+#fragText {
+  margin: 0; font-size: 22px; font-weight: 700; line-height: 1.3;
+  min-height: 2.6em;
+}
+#kort { display: flex; gap: 10px; flex-wrap: nowrap; }
+#kort.pek { justify-content: center; }
+.pekrad { margin: 0; font-size: 19px; color: var(--svag); }
+.svarskort {
+  flex: 1 1 0; min-height: 74px; min-width: 0;
+  font-size: 20px; line-height: 1.25; font-weight: 600;
+  background: #fff; border: 2px solid var(--kant); border-radius: 14px;
+  padding: 8px 10px; cursor: pointer;
+}
+.svarskort:active { background: #F5EEDF; }
+.svarskort.fel { border-color: var(--fel); background: #FDEEE9; }
+.svarskort.lagre { transform: scale(0.97); }
+.svarskort.pulseraknapp { border-color: var(--ratt); animation: puls 1.1s ease-in-out infinite; }
+#svarText {
+  margin: 0; font-size: 20px; line-height: 1.35; min-height: 2.7em;
+}
+#nastarad { display: flex; justify-content: flex-end; min-height: 0; }
+#nasta {
+  min-height: 60px; padding: 0 30px; font-size: 22px; font-weight: 700;
+  background: var(--accent); color: #fff; border: 0; border-radius: 14px; cursor: pointer;
+}
+
+/* slut på nivå */
+#ruta {
+  position: fixed; inset: 0; z-index: 30;
+  background: var(--papper);
+  display: flex; align-items: center; justify-content: center;
+}
+.ruteinre { text-align: center; padding: 20px; }
+#rutaText { font-size: 34px; font-weight: 700; margin: 0 0 8px; }
+#rutaSiffra { font-size: 24px; color: var(--svag); margin: 0 0 22px; }
+#rutaKnapp {
+  min-height: 64px; padding: 0 34px; font-size: 24px; font-weight: 700;
+  background: var(--accent); color: #fff; border: 0; border-radius: 16px; cursor: pointer;
+}
+
+/* puls */
+.pulsera { animation: puls 1.2s ease-in-out infinite; }
+@keyframes puls {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulsera, .svarskort.pulseraknapp { animation: none; }
+  .svarskort.lagre { transform: none; }
+}
+
+/* smala skärmar */
+@media (max-width: 620px) {
+  #startskarm h1 { font-size: 40px; }
+  .starttext { font-size: 19px; }
+  #fragText { font-size: 19px; }
+  .svarskort { font-size: 17px; min-height: 64px; }
+  #svarText { font-size: 18px; }
+  #kort { gap: 7px; }
+}
+@media (max-height: 620px) {
+  #fragText { font-size: 19px; min-height: 0; }
+  .svarskort { min-height: 58px; }
+  #svarText { min-height: 0; }
+}
