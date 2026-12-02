@@ -58,12 +58,15 @@
     switch (id) {
       case 'skola':
         return '<g ' + t + '><path d="M-34 6 L0 -26 L34 6 L34 30 L-34 30 Z" ' + st + '/>' +
+          '<line x1="0" y1="-26" x2="0" y2="-52" stroke="#2B2A26" stroke-width="3"/>' +
+          '<path d="M0 -52 L22 -46 L0 -40 Z" fill="#2A5DB0" stroke="#2B2A26" stroke-width="2" stroke-linejoin="round"/>' +
           '<circle cx="0" cy="-6" r="7" fill="#F2B441" stroke="#2B2A26" stroke-width="3"/>' +
+          '<rect x="-24" y="10" width="10" height="9" fill="#2A5DB0"/><rect x="14" y="10" width="10" height="9" fill="#2A5DB0"/>' +
           '<rect x="-8" y="12" width="16" height="18" ' + ro + '/></g>';
       case 'kyrka':
         return '<g ' + t + '><path d="M-30 8 L0 -18 L30 8 L30 30 L-30 30 Z" ' + st + '/>' +
-          '<rect x="-5" y="-46" width="10" height="30" ' + st + '/>' +
-          '<rect x="-14" y="-40" width="28" height="9" ' + st + '/>' +
+          '<rect x="-5" y="-58" width="10" height="42" ' + st + '/>' +
+          '<rect x="-14" y="-44" width="28" height="9" ' + st + '/>' +
           '<rect x="-8" y="12" width="16" height="18" ' + ro + '/></g>';
       case 'sjukhus':
         return '<g ' + t + '><rect x="-34" y="-26" width="68" height="56" rx="10" ' + st + '/>' +
@@ -74,10 +77,11 @@
           '<path d="M-38 -8 L-34 -30 L34 -30 L38 -8 Z" fill="#F2B441" stroke="#2B2A26" stroke-width="4" stroke-linejoin="round"/>' +
           '<rect x="-10" y="8" width="20" height="22" ' + ro + '/></g>';
       case 'lekplats':
-        return '<g ' + t + '><path d="M-30 30 L0 -26 L30 30" fill="none" stroke="#2B2A26" stroke-width="6" stroke-linecap="round"/>' +
-          '<line x1="-20" y1="6" x2="-8" y2="6" stroke="#2B2A26" stroke-width="4"/>' +
-          '<line x1="-14" y1="6" x2="-14" y2="26" stroke="#2B2A26" stroke-width="4"/>' +
-          '<rect x="-24" y="26" width="20" height="7" rx="3" fill="#E4572E"/></g>';
+        // a swing: two A-legs, the top bar and a seat on two ropes
+        return '<g ' + t + '><path d="M-34 30 L-24 -26 L-14 30 M14 30 L24 -26 L34 30 M-26 -26 L26 -26" fill="none" stroke="#2B2A26" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<line x1="-8" y1="-26" x2="-8" y2="12" stroke="#2B2A26" stroke-width="3"/>' +
+          '<line x1="8" y1="-26" x2="8" y2="12" stroke="#2B2A26" stroke-width="3"/>' +
+          '<rect x="-13" y="11" width="26" height="7" rx="3" fill="#E4572E"/></g>';
       case 'busshal':
         return '<g ' + t + '><circle cx="0" cy="0" r="30" fill="#FFFFFF" stroke="#2A5DB0" stroke-width="6"/>' +
           '<rect x="-14" y="-18" width="9" height="36" fill="#2A5DB0"/>' +
