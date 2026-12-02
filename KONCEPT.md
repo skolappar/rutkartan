@@ -60,7 +60,7 @@ inga menyer, inga dragningar, inga små knappar.
    svarskort ~76 px höga) – mätt med getBoundingClientRect i spelet.
 6. Svensk text i barnets nivå (åk 4–6), å ä ö, "du", kommatecken i decimaler.
 7. Ingen inloggning, ingen reklam, inga länkar ut, inga tredjepartsresurser utöver
-   kodsnutten `https://www.skolappar.org/kotten.js`. Mp3 i `ljud/` (sv-SE-Sofie),
+   kodsnutten `https://www.skolappar.org/kotten.js`. Mp3 i `ljud/` (Shipholms röst omni),
    `lines.js` före `rosten.js`, `__rostFinns` verifieras på en faktisk replik,
    minst ett `.mp3`-anrop räknas i webbläsaren.
 8. Kottens hörn (80×80 uppe till vänster) tomt i start, spel och slutruta i tre
