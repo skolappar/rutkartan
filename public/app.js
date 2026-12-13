@@ -162,7 +162,7 @@
     D.NYCKEL.forEach(function (p, i) {
       var x = 14 + i * 155;
       s += '<rect x="' + x + '" y="632" width="148" height="58" rx="10" fill="#FFFFFF" stroke="#E3D9C2" stroke-width="2"/>';
-      s += symbol(D.PLATSER[p].sym, x + 32, 661, 0.62);
+      s += symbol(D.PLATSER[p].sym || p, x + 32, 667, 0.5);
       s += '<text x="' + (x + 62) + '" y="667" font-size="15" fill="#2B2A26">' + kortNamn(D.PLATSER[p].namn) + '</text>';
     });
     s += '</svg>';
@@ -192,7 +192,7 @@
     }
     s += gridRutor();
     s += band();
-    s += '<text x="10" y="622" font-size="17" font-weight="700" fill="#7A6F57">FÄRGSKALA: NEDERBÖRD I MILLIMETR (SKOLÖVNINGENS MÄTVÄRDEN)</text>';
+    s += '<text x="10" y="622" font-size="17" font-weight="700" fill="#7A6F57">FÄRGSKALA: NEDERBÖRD I MILLIMETER (SKOLÖVNINGENS MÄTVÄRDEN)</text>';
     D.REGNBAND.forEach(function (b, i) {
       var x = 14 + i * 232;
       s += '<rect x="' + x + '" y="636" width="220" height="46" rx="8" fill="' + b.farg + '" stroke="#C9BFA6" stroke-width="2"/>';
@@ -219,7 +219,7 @@
         k30 = kontur(cx, cy, 170, 122, 0.6), k40 = kontur(cx, cy, 95, 70, 3.1);
     var sjox = 165, sjoy = 470;
     var sjö = kontur(sjox, sjoy, 120, 78, 4.2);
-    var s = '<svg viewBox="0 0 ' + VBW + ' ' + VBH + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Topografisk karta med höjdkurvar var tio meter och en sjö">';
+    var s = '<svg viewBox="0 0 ' + VBW + ' ' + VBH + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Topografisk karta med höjdkurvor var tionde meter och en sjö">';
     s += '<rect x="0" y="0" width="' + VBW + '" height="' + VBH + '" fill="#FBF7EF"/>';
     s += '<rect x="14" y="14" width="' + (VBW - 28) + '" height="' + (VBH - 28 - 92) + '" fill="#EEE8D8" rx="14"/>';
     s += '<path d="' + k10 + '" fill="#E9EEDC"/>';
@@ -232,11 +232,14 @@
     s += '<path d="' + k30 + '" fill="none" stroke="#B08968" stroke-width="3" pointer-events="none"/>';
     s += '<path d="' + k40 + '" fill="none" stroke="#B08968" stroke-width="3" pointer-events="none"/>';
     s += '<path d="' + sjö + '" fill="none" stroke="#7FA9BC" stroke-width="3" pointer-events="none"/>';
-    /* höjdtexter längs konventionell plats: höger led av varje streck */
-    s += '<text x="' + (cx + 322) + '" y="' + (cy + 6) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#8A6A4A">10</text>';
-    s += '<text x="' + (cx + 242) + '" y="' + (cy - 96) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#8A6A4A">20</text>';
-    s += '<text x="' + (cx + 162) + '" y="' + (cy - 140) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#8A6A4A">30</text>';
-    s += '<text x="' + (cx + 86) + '" y="' + (cy - 64) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#8A6A4A">40</text>';
+    /* each height on its own line, in one row on the right-hand side, where the lines are far apart, on a patch of the map's colour */
+    [[330, 240, 1.2, '10', '#E9EEDC'], [250, 180, 2.4, '20', '#E3EAD1'], [170, 122, 0.6, '30', '#DCE5C7'],
+     [95, 70, 3.1, '40', '#D9E4C4']].forEach(function (k) {
+      var t = 0, f = 1 + 0.09 * Math.sin(3 * t + k[2]) + 0.05 * Math.sin(5 * t + k[2] * 2);
+      var x = cx + k[0] * f * Math.cos(t), y = cy + k[1] * f * Math.sin(t);
+      s += '<rect x="' + (x - 17).toFixed(1) + '" y="' + (y - 14).toFixed(1) + '" width="34" height="26" rx="6" fill="' + k[4] + '" pointer-events="none"/>';
+      s += '<text x="' + x.toFixed(1) + '" y="' + (y + 8).toFixed(1) + '" text-anchor="middle" font-size="22" font-weight="700" fill="#8A6A4A" pointer-events="none">' + k[3] + '</text>';
+    });
     s += '<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="#E4572E"/>';
     s += '<text x="' + cx + '" y="' + (cy + 40) + '" text-anchor="middle" font-size="21" font-weight="700" fill="#2B2A26">Topp 40 m</text>';
     s += '<text x="' + sjox + '" y="' + (sjoy + 9) + '" text-anchor="middle" font-size="24" font-weight="700" fill="#2A5DB0">Sjön 0 m</text>';
@@ -272,9 +275,15 @@
     k.innerHTML = '';
     if (u.typ === 'kort') {
       k.classList.remove('pek');
-      u.kort.forEach(function (text, i) {
+      /* the cards in a new order each time, so the right one is not always first */
+      var ordning = u.kort.map(function (_, i) { return i; });
+      for (var j = ordning.length - 1; j > 0; j--) {
+        var r = Math.floor(Math.random() * (j + 1)), t = ordning[j]; ordning[j] = ordning[r]; ordning[r] = t;
+      }
+      ordning.forEach(function (i) {
+        var text = u.kort[i];
         var b = document.createElement('button');
-        b.type = 'button'; b.className = 'svarskort'; b.textContent = text;
+        b.type = 'button'; b.className = 'svarskort'; b.textContent = text; b.dataset.i = i;
         b.addEventListener('click', function () { svarKort(i); });
         k.appendChild(b);
       });
@@ -337,7 +346,7 @@
     var u = D.NIV[S.niva].upp[S.i];
     if (i === u.ratt) { ratta(u); }
     else {
-      var knapp = el('kort').children[i];
+      var knapp = el('kort').querySelector('[data-i="' + i + '"]');
       if (knapp) knapp.classList.add('fel');
       setTimeout(function () { if (knapp) knapp.classList.remove('fel'); }, 650);
       if (S.fel === 1) {
@@ -345,7 +354,7 @@
       }
       fel(u, knapp);
       if (S.svart) {
-        var ratt = el('kort').children[u.ratt];
+        var ratt = el('kort').querySelector('[data-i="' + u.ratt + '"]');
         if (ratt) ratt.classList.add('pulseraknapp');
       }
     }

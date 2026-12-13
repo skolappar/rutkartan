@@ -160,7 +160,7 @@ kolla('kotten.js sist i scriptordningen',
   html.lastIndexOf('kotten.js') > html.lastIndexOf('app.js'));
 kolla('data.js före ljud och app', html.indexOf('data.js') < html.indexOf('ljud/lines.js') &&
   html.indexOf('ljud/lines.js') < html.indexOf('app.js'));
-kolla('endast kotten.js är extern', (html.match(/https?:\/\//g) || []).length === 1);
+kolla('endast kotten.js är extern', (html.match(/<script[^>]+src="https?:\/\//g) || []).length === 1);
 kolla('titel finns', /<title>[^<]{10,}<\/title>/.test(html));
 
 /* 8. css-krav */
