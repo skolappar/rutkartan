@@ -109,7 +109,7 @@ kolla('färgbanden täcker 1-24 utan hål',
 /* topografiska kartan: stegen 10 m och rätt svar */
 const appjs = fs.readFileSync(path.join(PUB, 'app.js'), 'utf8');
 kolla('topografin har strecken 10/20/30/40',
-  ['>10<', '>20<', '>30<', '>40<'].every(t => appjs.indexOf(t) >= 0));
+  ['10', '20', '30', '40'].every(t => appjs.indexOf("'" + t + "', '#") >= 0));
 kolla('L4 fråga 3: rätt svar är 30 meter över havet',
   D.NIV[3].upp[2].kort[D.NIV[3].upp[2].ratt] === '30 meter över havet');
 kolla('L4 fråga 4: rätt svar är 10 meter',
